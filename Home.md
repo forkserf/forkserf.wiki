@@ -8,6 +8,7 @@
 ##  advanced AI for non-human players with greatly improved road building logic
 * [[AI current state]]
 * [[AI road building logic and features]]
+* [the original AI development thread](https://github.com/freeserf/freeserf/issues/431)
 ##  new features (mostly as optional checkboxes)
 * [[auto-saving]]
 * [[enhanced Pig Farms]]
