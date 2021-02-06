@@ -1,0 +1,1 @@
+@p1plp1 found a bug with Food delivery where food resources weren't being recognized properly, causing an exception/crash.   this seems to fix the issue
