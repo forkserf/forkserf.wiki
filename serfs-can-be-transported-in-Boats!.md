@@ -1,0 +1,3 @@
+This was the other main driver for me to work on this project.  It always annoyed me that boats could not transport serfs, meaning that you could not place a building at the other end of a water road unless there was also a land route, because the builder and occupier serfs could never reach it.  This made water routes mostly useless, when they should have a lot of potential.
+
+I added an option that allows serfs to be transported in boats just like resources are.  It seems to work just fine but I didn't test every edge case.
