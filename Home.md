@@ -2,9 +2,9 @@
 
 ## fixes for Freeserf bugs
 * [[major crash bugs from iterator invalidation during normal gameplay]]
-* [[crash & other bugs related to combat]]
-* [[some minor visual & audio issues]]
-* [[crash & other issue with food resource delivery]]
+* [crash & other bugs related to combat](https://github.com/forkserf/forkserf/wiki/crash-&-other-bugs-related-to-combat)
+* some minor visual & audio issues
+* [crash & other issue with food resource delivery](https://github.com/forkserf/forkserf/wiki/crash-&-other-issue-with-food-resource-delivery)
 ##  advanced AI for non-human players with greatly improved road building logic
 ##  new features (mostly as optional checkboxes)
 * [[auto-saving]]
@@ -12,7 +12,7 @@
 * [[serfs can be transported in Boats!]]
 * [[empty building sites don't burn]]
 ##  internal game mechanics changes to fix gridlock issues that existed even in the original game
-* [[timeout & retry of building resource requests]]
+* [timeout & retry of building resource requests](https://github.com/forkserf/forkserf/wiki/timeout-&-retry-of-building-resource-requests)
 * [[prioritized transport of resources that can be immediately used]]
 ##  debugging tools
 * [[mark positions with colored dots]]
