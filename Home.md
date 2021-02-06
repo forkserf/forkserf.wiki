@@ -19,5 +19,5 @@
 * [[mark specific serfs and their state]]
 * "boot" specific serfs by setting them to Lost state
 * [[trace road pathfinding]]
-* [[identification & colored highlighting of arterial roads]]
+* [identification & colored highlighting of arterial roads](https://github.com/forkserf/forkserf/wiki/identification-&-colored-highlighting-of-arterial-roads)
 
