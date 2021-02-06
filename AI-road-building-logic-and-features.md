@@ -1,4 +1,4 @@
-
+last updated by @tlongstretch around Dec 2020, this is somewhat outdated now
 
 # tiles, flags, and terrain cost
 There are three factors in pathing:
