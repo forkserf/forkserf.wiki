@@ -1,4 +1,6 @@
-I am mostly using VSCode on linux now, but I still use Visual Studio 201x on windows7 sometimes for various reasons.
+Jan 2021 - I am mostly using VSCode on linux now, but I still use Visual Studio 201x on windows7 sometimes for various reasons.
+
+info below is from 2019-2020
 
 Having never compiled code before on Windows, I struggled quite a lot getting the game to compile and run from source.  The HACKING.md file was very helpful but not quite enough.
 
