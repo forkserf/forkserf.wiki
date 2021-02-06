@@ -1,42 +1,128 @@
 last updated by @tlongstretch around Dec 2020, this is somewhat outdated now
 
-# tiles, flags, and terrain cost
-There are three factors in pathing:
-1. distance in tiles - determines how long it takes a serf to move across the map
-2. distance in flags - determines which route a serf or resource takes on the road network
-3. terrain cost (tile height) - modifies how long a serf takes to move across the map, flatter is faster
+# Current State of the AI
+Each AI player will start automatically for any non-human characters when a game starts.  He will place his castle in any random spot that has a minimum level of trees & stones.  He will start expanding his borders and building economy buildings appropriate for the resources he has on hand, which is determined by his resource level at game start.  He will create knights, manage knight occupation levels, build missing tools, send geologists, etc.  He will build his economy until he has all the necessary buildings near his castle, and then will start building warehouses and the same economy buildings near each warehouse.  Once a bit of gold-morale is gained he will start attacking any nearby players according to a very rudimentary attack logic. 
 
-# the original non-AI pathfinding
-## original tile pathfinding 
-For a given start and end position, the game begins a search starting from the END position and works backwards until it finds the START position or gives up.  It moves one outwards one tile at a time, always starting in the same direction (pretty sure, don't remember which direction though).  The new position is compared to the old one[s] to see if it is closer to the START position in terms of "straight line distance" (I think) in pixels (I think, might be in rows/columns), and it appears to factor in terrain cost/height in determining the best direction.  If an obstacle is hit, that position is marked as "closed" (bad).   Avoiding the closed paths results in the pathfinder walking around obstacles (roads, trees, stones, water, buildings, etc. etc).  It will eventually give up if a path cannot be found but I don't recall how far or long it goes before this happens.  If the START position is reached the solution is returned as a list of directions from END pos to START pos.  There must be some slight differences in how pathfinding is done when building roads versus serfs walking off-road, but I have only looked at the roadbuilding code. 
-## original flag pathfinding
-When a resource or serf is called for, the path it takes to the destination is determined solely by the number of flags in the path, completely ignoring the tile-length of the roads and their steepness.  I am not sure what happens if multiple paths have equal numbers of flags, I suspect it will always choose the same direction if this happens.  I do not understand this code at all, it uses a lot of bit-shifting math.
+# Platform compatibility
+I have only built and tested the AI on Windows 7 64bit using Visual Studio 2015/2017.  I intend to test it on linux, and eventually move development to linux.  I do not like windows but there is no Visual Studio for linux and I am really relying on it as a crutch because I do not have any C/C++ experience.
 
-# AI pathfinding
-## roadbuilding only
-The AI uses its own pathfinding logic for road building only.  Serfs and Resources operate entirely by the original game logic.  
-## affinity buildings
-Certain buildings greatly benefit from being connected as closely as possible.  For example, connect Lumberjacks to Sawmills, connect Grain Farmers to Grain Mills, connect Bakers to Mines, etc.  There is a hardcoded table of building affinities.  Each building can have up to two affinity buildings.  If two exist, the AI will attempt to build its best road to *each one*.  If no affinity building is found, or no affinity exists in the affinity table, the building will simply be connected to the nearest castle/warehouse.  Solo flags with no buildings will also be connected to the nearest castle/warehouse.
-## the "best road" 
-In general, the AI will try to build the road that results in the *best overall total route, including the existing road system, from the start flag to the affinity building's flag*.  The best route is determined by various weighted factors.  The most important factor is that new road length is disfavored while using existing roads is preferred.  Note that the AI does *not* consider tile cost/road height when evaluating "best road" solutions.  Simply because I don't think it matters all that much so I didn't feel like coding it, and because the new road segments constructed as potential solutions to each nearby flag do consider terrain cost/height (I think?)
-## AI tile pathfinding
-When evaluating potential new road segments, the AI uses the exact same logic as the main game except for two things:
-1.  AI searches *forwards*, from START to END, instead of in reverse (END to START) as the original game does.  This is primarily to ease road-splitting, but also makes it easier to draw the AI overlay showing road building search logic as it executes.  As far as I can tell this has no impact on the end result.
-2.  The initial direction chosen is random.  This avoids a problem I had seen where the AI fails to build a road in a skinny corridor with obstacles on either side because it only tries one direction and ends up tracing back over itself and cannot find the routes that do work.
-## road splitting
-While tile pathfinding, if an existing road is encountered where no flag exists, and a flag could be built there, the position is stored as a potential new road solution for flag pathfinding.  If creating a new flag would result in the best route, it will be done and the road will terminate on this new flag.  It is very common for AI roads to terminate this way.  There is a cap on how many additional positions will be considered this way to avoid making the search take forever.  Also, because it only considers potential-new-flags that happen to be encountered during the normal tile pathfinding it could be missing even better end-flag-positions because it didn't happen to hit them along the way.
-## nearby flags
-Tile pathfinding is performed against a list of potential end flags.  Rather than considering the best overall route for every single flag in the realm, the AI will only consider flags in a certain area: a circle drawn around the halfway point between the start flag and target/affinity flag.  The search circle is fairly large so when the start and target flags are close together it is effectively the same a circle around the start flag.  However if the target flag is far away it will result in only flags in that target's general direction being considered.  If a tile-path can be found to any of these flags they will be scored, and any potential new flags that could be placed along encountered roads (see above 'road-splitting') are added to this list.
-## AI flag pathfinding
-The flag pathfinding is performed against the list of potential end flags that the start flag could terminate at (see 'nearby flags').  The flag pathfinding is essentially the same method used to do tile searches - from the starting flag it looks for any existing paths, follows them to their terminating flag, and keeps searching outward flag by flag until the target/affinity flag is reached.  In doing this search it adds up the tile count of the entire path along the way, so it when it reaches the target/affinity flag it knows the flag-distance and the total tile-distance from start flag to target/affinity flag.  These values are all stored in a RoadBuilder object which exists solely to do this.
-## road improvement
-The "best road" function can be called to attempt to improve an existing route between two flags.  This is done for certain important building connections such as farms<>mills<>bakers, bakers<>mines, iron-mines<>smelters, etc.  The process is identical to the new road process except that it will only build a new road if the overall total route is significantly better than that any existing route.
-## spider-web roads
-The above AI roadbuilding logic usually results in a "star network" with the castle at the center, which becomes a bottleneck.  To avoid this, a special function occasionally runs that tries to connect the lines of the star network to each other so that the star begins to look more like an orb spider web.  This works quite well. 
-## water roads
-The AI does not consider water at all when building roads and will accidentally build water routes sometimes.  This is actually a bug right now because Serfs cannot travel on water roads and so buildings connected by water roads will never be built!   This is rare because a single road cannot be on both land and water so it only ever happens when the start and end flags are right on the water.  I will eventually fix this so it never creates water roads because they are almost worthwhile.
-## failure to connect
-When a new flag/building cannot be connected to the existing road system the building is destroyed and the position is marked as a bad position for building that type of building.  This list of bad positions persists as long as the AI thread is alive but isn't saved in savegames.  If these were not marked as bad positions the AI would keep trying to build the same building in the same place over and over again.
-## breaks in the road network
-The AI is not yet smart enough to know when there are breaks in the road network.  When checking to see if a flag is part of the road network it only checks to see if it has at least one path connected.  I don't actually know what it does when this happens I haven't really tested it.  It needs to be fixed at some point.  It might be game breaking if it happens.  I will probably run some check every look that looks for disconnected road segments and tries to connect them.
+# Stability
+The game with AI is reasonably stable, but if left running long enough will usually crash.  I have started many games with 4x AI players set to high speed and left running for hours.  Sometimes the players will have expanded to cover the whole map and have lots of gold and knights.  Sometimes it crashes for various reasons.  I've run it overnight a couple times.  I have an auto-save function I was using to help debugging, I am thinking it would be wise to make it on by default.  I haven't seen any crash bugs lately that will re-trigger after a game save/load, they seem to be mostly timing bugs related to non-threadsafe actions plus some pre-existing problems with iterator invalidation that already tracked as Freeserf Issues.
 
+# Code changes to support AI
+## all-new classes and functions
+### ai.cc
+AI main logic loop. Each AI player has an associated AI class object.  This object starts a loop that executes the entire AI logic endlessly (with some pauses between loops).  The AI logic is mostly represented by this diagram (which is somewhat outdated):  ![](https://user-images.githubusercontent.com/45954803/50936862-56afe380-1469-11e9-81d2-53ada7341095.png)
+
+### ai_util.cc
+AI functions called by multiple AI logic steps.  Finding positions, sorting, counting resources, build roads.  These are all (mostly?) static functions not within the scope of the AI object (?)
+
+### ai_pathfinder.cc
+Additional pathfinding logic to support more complex road placement.  There are two types of pathfinding in the game: tile paths and flag paths.  I could not understand how the game performs flag pathfinding, ex. how to direct resources/serfs to shortest (by flag count) route.  I used Pyrdacor's 'freeserf.net' FlagSearch code as a template to build a hybrid pathfinder that finds paths to flags, and then traces flags to buildings/inventories and counts all the tiles and flags along each route.
+
+### ai_roadbuilder.cc
+Class for storing information about a road search.  Any time the AI plans to create a road, a temporary RoadBuilder object is created to store the source flag, target flag, potential new paths to a an existing flag, and tile & flag distance from existing flags back to the target flag.  
+
+### lookup.h
+mostly used for fetching the pretty string names of enums for debug logging, but also has some AI object definitions
+
+## updates to existing freeserf code to support AI execution
+### building.cc
+* bug work-arounds, converted some Exceptions to warnings to avert crash
+### flag.h
+* added is_connected function
+* added comments explaining more about how Flag data works
+* added call_transporter function so AI can access it to work around missing transporter bug
+### flag.cc
+* added is_connected function
+* some bug workaround for src2->search_dir issue?
+### game.h
+* moved typedef Collection<Flag, 5000> Flags from Game:: protected to... global?  outside class.  So AI can use.  Hack.
+* include mutex
+* various functions to get/set/start/stop AI and its pointers & mutex
+* function to get game speed
+* function to get flags collection
+### game.cc
+* include set
+* add mutex
+* ai lock/unlock bools and thread counts
+* mutex locking around many functions
+* some bug work-arounds for various update_ functions, should be replaced with proper fixes 
+### game-init.cc
+* include thread, crono
+* workaround for players3+4 not full initialized  https://github.com/freeserf/freeserf/issues/465
+* added code to cleanup AI threads when game/AI exiting
+### freeserf.cc
+* include fstream for console file logging
+* redirect cout to console log file
+* trigger AI startup on saved-game load
+### interface.h
+* includes ai.h
+* declares ai_ptr array for tracking AI objects
+* get_ai_ptr function so Viewport can get AI pointer for AI Overlay view
+### interface.cc
+* includes thread, ai, lookup for starting and logging AI 
+* triggers AI startup when game-init dialog is closed
+* new Interface::initialize_AI function
+* updates to update_map_cursor_pos to support clicking on serfs to show their status text in AI Overlay
+* add 'y' button trigger to enable AI Overlay view
+* add 'w' button to enable seasonal weather grapfics (INCOMPLETE - disable this)
+### map.h
+* added extended_spiral_pos_pattern to allow larger spiral searches
+* added warning when calling original spiral_pos_pattern over its 295 offset limit
+### map.cc
+* support for extended spiral pattern
+* comment dump of original spiral pattern
+### map-geometry.h
+* added RANDOM-START cycle directions function used by AI
+### mission.h
+* added function to set player color (to work around players3+4 not full initialized  https://github.com/freeserf/freeserf/issues/465)
+* added function to get player's character name, ex "Kumpy Onefinger", for logging
+### mission.cc
+* added set_color call to work around players3+4 not full initialized  https://github.com/freeserf/freeserf/issues/465
+### player.cc
+* mutex-wrapping around knight spawn_serf calls
+### serf.h
+* added get_walking_dest function (to assist debugging?)
+* moved is_waiting bool from protected to public for stuck serf detection.  THIS MIGHT NOT BE NEEDED ANYMORE - CHECK
+### viewport.h
+* added LayerAI for AI Overlay 
+* added various weather-graphics functions  (INCOMPLETE - disable this)
+* new function draw_ai_grid_overlay
+### viewport.cc
+* ai overlay functions and click-to-show-status-of-a-serf on overlay
+
+
+## bug workarounds
+I encountered many crash bugs along the way, some of which are Freeserf bugs and some are with my added code.  In some places I changed Exceptions to Warnings to avoid crashing, or made slight changes to the game code to fix the issues.  There are some bug conditions that the AI simply deals with, such as calling out missing transporters or "booting" stuck serfs by changing their Serf::State
+
+# AI initialization & shutdown
+## overview
+When an AI is needed, a new AI object is created inside a new thread.  AI threads will be created for any players with "AI faces" which are the non-human Characters with faces 1-11.  The Human players 11&12 will not result in AI being created.  The AI thread runs independent of the main game and other AI threads and uses mutex locking when operating on shared resources.  The AI is paused if the game is paused, but not instantaneously.  It only pauses at the start of the next loop.  The AI threads are terminated when the game exits, but again not until the start of the next loop so there may be some delay exiting the game.  Also, all AI threads are terminated if any AI player has a boatbuilder.  This is a debugging hack to easily stop the AI without extra keypress code.  There is no trigger to manually start/restart the AI at this time, nor to stop/start an individual AI thread.
+## on new game creation
+The AI objects/threads are created when the new game dialog is closed.  If the AI is created on game creation it causes problems because a random game is created on Freeserf startup which would result in AI running on a game that hasn't yet begun and will be destroyed when a "real game" is created by the human player.  
+## on game load
+If a savegame is loaded, AI players will be created as the game is loaded. 
+
+# AI interaction and debugging
+## "assisting" the AI player manually
+There is nothing stopping the game player from using the 'j' key to switch to AI players and performing player actions while the AI runs.  You can add/remove buildings and roads, click through the inventory screens and such.  However, creating/destroying roads or buildings will often cause the game to crash if performed with the AI is iterating over something.  To safely do this, wait until the AI is sleeping at the start of a new loop.
+## AI Overlay
+Press 'y' to show the AI overlay which displays any *active* debugging MapPos colored marker dots, road tracing lines, serf status text, plus some status information about the player, game speed, clicked-on-position.  
+## AI logging
+Each AI thread logs to a separate file named ai_Player#.  However for reasons I haven't yet figured out the Player0 log is merged with the console_out.log.  I don't understand the logging code so I haven't bothered trying to fix it yet.  This separate logging is mainly done because the logging is not thread safe and does not get flushed with each write, causing lines to be merged and making it partly unreadable.  It could be made thread safe but I don't know how.  If many debug log messages are written and logging level is set to print them all, it can cause a major performance impact!
+## switching between Human and AI using savegame/load
+To test various scenarios, you can change the 'face' in a text savegame file to 1-11 to make it an AI, and 12/13 to make it non-AI.  This makes it easier to craft specific kingdom layouts then letting the AI take over
+
+
+# Notes
+## AI obeys the same rules as non-AI players
+Except for a couple of bug-workarounds, the AI player is not treated any differently than a non-AI player and does not cheat.  The underlying game rules are entirely the same.  The AI player only performs the same game actions that any player can, and operates only on knowledge available from looking at the map.  It has no real advantage over a normal player and should lose to an experienced player.  
+## AI Characters have no unique personalities yet
+The original game claims to have different personalities for the various AI characters.  In my experience playing the original game, these differences are not noticeable except that some attack more often than others.  I would like to add character personalities at some point.
+## The AI difficulty slider does nothing
+My AI can handle low resource starts far better than in the original game.  However it likely is somewhat hamstrung by low birth rate, at least to  a player that knows how to handle that.  The best way to adjust difficulty of an AI player would be give them additional starting resources.  I will add additional difficulty features at some point.
+## The AI does not use the geologist mineral estimates to place castle
+I have always felt this is cheating, I don't ever use this when I place my castle as a human player.
+## randomization
+The AI executes nearly all operations according to a fixed pattern, however there are a few places where randomized results occur.  Some functions that search around an area use a random start direction.  Some position lists may be shuffled before iteration.  Also, because the AI logic is run in threads separate from the game itself, the time that various actions take to execute affect when other actions are triggered.  Because of these factors you will not always get the same result when loading a saved game repeatedly.  It is probably possible to have the AI use the same random seed as the game does, but it would still be randomized a bit by the timing differences.
