@@ -1,6 +1,6 @@
 last updated by @tlongstretch around Dec 2020, this is somewhat outdated now
 
-#Logic diagram
+# Logic diagram
 this diagram is from Jan 2019 but still reasonably accurate in describing the AI logic
 
 ![freeserf_ai_flowchart](https://user-images.githubusercontent.com/45954803/50936862-56afe380-1469-11e9-81d2-53ada7341095.png)
