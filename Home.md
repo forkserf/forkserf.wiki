@@ -6,6 +6,8 @@
 * some minor visual & audio issues
 * [crash & other issue with food resource delivery](https://github.com/forkserf/forkserf/wiki/crash-&-other-issue-with-food-resource-delivery)
 ##  advanced AI for non-human players with greatly improved road building logic
+* [[AI current state]]
+* [[AI road building logic and features]]
 ##  new features (mostly as optional checkboxes)
 * [[auto-saving]]
 * [[enhanced Pig Farms]]
