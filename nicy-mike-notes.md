@@ -7,3 +7,4 @@
 Every stock (also castle) has only two slots for goods to put out. Also if a settlers wants to leave the stock, the goods have to wait until all settlers are out.
 That means: If both slots are used the stock will stop scheduling stuff (eg. planks to construction sites). This can lead to other stocks far away delivering planks to a constructions site that would otherwise be delivered from a stock which is more close.
 There is no such limit for settlers that want to go out"
+* "only the land ownership at the position of the fight determines whether your motivation counts."
