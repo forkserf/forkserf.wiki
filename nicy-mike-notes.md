@@ -8,3 +8,6 @@ Every stock (also castle) has only two slots for goods to put out. Also if a set
 That means: If both slots are used the stock will stop scheduling stuff (eg. planks to construction sites). This can lead to other stocks far away delivering planks to a constructions site that would otherwise be delivered from a stock which is more close.
 There is no such limit for settlers that want to go out"
 * "only the land ownership at the position of the fight determines whether your motivation counts."
+* "the ground resource is saved in the exact same memory address as the index to a potential building or flag on the same position.
+Because of this the game distributes the resource to the area around it (if there is enough space for the amount) if you build something. You can destroy resources if you build too many buildings and flags on mountains. 
+Freeserf did change this part so you will not have the problem there. But you will loose savegame compatibility"
