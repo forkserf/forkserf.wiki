@@ -11,3 +11,4 @@ There is no such limit for settlers that want to go out"
 * "the ground resource is saved in the exact same memory address as the index to a potential building or flag on the same position.
 Because of this the game distributes the resource to the area around it (if there is enough space for the amount) if you build something. You can destroy resources if you build too many buildings and flags on mountains. 
 Freeserf did change this part so you will not have the problem there. But you will loose savegame compatibility"
+*  an error that also exists in the original game where knights may disappear after an battle on open ground
