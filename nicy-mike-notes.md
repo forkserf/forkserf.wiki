@@ -11,6 +11,17 @@ There is no such limit for settlers that want to go out"
 * "the ground resource is saved in the exact same memory address as the index to a potential building or flag on the same position.
 Because of this the game distributes the resource to the area around it (if there is enough space for the amount) if you build something. You can destroy resources if you build too many buildings and flags on mountains. 
 Freeserf did change this part so you will not have the problem there. But you will loose savegame compatibility"
+* 
+The original AI is like:
+Almost every tick: Get a random position on map and calculate priorities for this position (eg. if it is own land or the number of trees around for woodcutter)
+Tick A: Calculate all stuff the computer currently has (goods, settlers, buildings, goods that buildings need, military)
+Tick B: Handle settings based on calculations done before
+Tick C: Handle all buildings (depends on type)
+Tick D: Handle building a new building or a flag for geologist or a new path for a flag (depends entirely on the random position)
+Tick E: Handle demolition of buildings (again: depends on type)
+Tick F: Handle attack (if random position is at an enemy building)
+Some actions do run more often so it is not always this order
+But one action per tick (frame)
 *  an error that also exists in the original game where knights may disappear after an battle on open ground
 
 * Motivation for knight on own territory is always 100% regardless of attack or defend.
