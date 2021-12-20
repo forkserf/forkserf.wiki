@@ -12,3 +12,22 @@ There is no such limit for settlers that want to go out"
 Because of this the game distributes the resource to the area around it (if there is enough space for the amount) if you build something. You can destroy resources if you build too many buildings and flags on mountains. 
 Freeserf did change this part so you will not have the problem there. But you will loose savegame compatibility"
 *  an error that also exists in the original game where knights may disappear after an battle on open ground
+
+* Motivation for knight on own territory is always 100% regardless of attack or defend.
+
+Values for motivation
+0% = 0
+25% = 1024
+50% = 2048
+75% = 3072
+100% = 4096
+200% = 8192
+
+attacker: ((1024 << knight_grade) * Motivation) >> 16
+defender: ((((1024 << knight_grade) * Motivation) >> 16) * Random(0-65535) >> 16)
+
+if defender_calculation < attacker_calculation
+= attacker wins
+else
+= defender wins 
+Even worse: If your motivation is above 100% it only counts if you don't fight on your own territory. So you your knights are weaker on defending your huts than attacking enemy huts.
