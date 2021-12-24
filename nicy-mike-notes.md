@@ -42,3 +42,40 @@ if defender_calculation < attacker_calculation
 else
 = defender wins 
 Even worse: If your motivation is above 100% it only counts if you don't fight on your own territory. So you your knights are weaker on defending your huts than attacking enemy huts.
+
+* environmental sound triggers, limitation, prioritization
+Four channels which collect all sounds for one tick including a priority. So sound with lower prio (which is just the id number of the sound inside the spae-file) will be suppresed by sound with higher prio
+eg. two blacksmiths will suppress most of the other sounds
+no birds in a loud environment
+
+    public static void prepareSound(HumanControlValues humanControl, int tempA) {
+
+    if (!SerflingsGame.processSounds) {
+        return;
+    }
+
+    if (tempA == humanControl.soundPlayingChannels[0]) {
+        // Ignore same sound
+    } else if (tempA < humanControl.soundPlayingChannels[0]) {
+        humanControl.soundPlayingChannels[3] = humanControl.soundPlayingChannels[2];
+        humanControl.soundPlayingChannels[2] = humanControl.soundPlayingChannels[1];
+        humanControl.soundPlayingChannels[1] = humanControl.soundPlayingChannels[0];
+        humanControl.soundPlayingChannels[0] = tempA;
+
+    } else if (tempA == humanControl.soundPlayingChannels[1]) {
+        // Ignore same sound
+    } else if (tempA < humanControl.soundPlayingChannels[1]) {
+        humanControl.soundPlayingChannels[3] = humanControl.soundPlayingChannels[2];
+        humanControl.soundPlayingChannels[2] = humanControl.soundPlayingChannels[1];
+        humanControl.soundPlayingChannels[1] = tempA;
+
+    } else if (tempA == humanControl.soundPlayingChannels[2]) {
+        // Ignore same sound
+    } else if (tempA < humanControl.soundPlayingChannels[2]) {
+        humanControl.soundPlayingChannels[3] = humanControl.soundPlayingChannels[2];
+        humanControl.soundPlayingChannels[2] = tempA;
+
+    } else if (tempA < humanControl.soundPlayingChannels[3]) {
+        humanControl.soundPlayingChannels[3] = tempA;
+    }
+    }
