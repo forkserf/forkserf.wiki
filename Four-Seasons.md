@@ -13,6 +13,8 @@ The time that it takes to progress between seasons and subseasons is currently h
 
 ### Summer
 - unchanged from normal game graphics except that snow coverage on mountains is slightly reduced
+![forkserf_summer](https://user-images.githubusercontent.com/45954803/201556055-bedd35cd-355a-49e7-a1f4-3897ab36b45a.png)
+
 
 ### Fall
 - grass terrain becomes yellow-speckled
