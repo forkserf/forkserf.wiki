@@ -3,7 +3,7 @@
 NOTE - this requires that 'FourSeasons' be enabled.  It is probably possible for it to work without FourSeasons, but it would be confusing if you cannot tell what season it is in terms of wheat farming, plus I haven't bothered testing without it.
 
 
-For background, here is the way the original game farming works:
+For background, here is the way the original game wheat farming works:
 
 - Farmer randomly chooses a spot within range of his farm and either sows or harvests.  He does this a few times in succession then takes a break for a while before repeating
 - if the spot is a mature field, he will harvest it.  This generates one unit of wheat and DOES NOT DESTROY THE FIELD.  It can be harvested again until it expires.  It doesn't matter what player or farm owns the field, farmers can harvest fields sowed by other farms or owned by other players if they are within range.
