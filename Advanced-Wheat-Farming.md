@@ -11,19 +11,19 @@ For background, here is the way the original game wheat farming works:
 - fields grow and expire based entirely on time passed, though a special check ensures a field cannot expire while being actively harvested
 
 The progression of fields internal to the game follow these 12 stages:
-    ObjectSeeds0  # freshly sown
-    ObjectSeeds1
-    ObjectSeeds2
-    ObjectSeeds3
-    ObjectSeeds4
-    ObjectSeeds5
-    ObjectField0 
-    ObjectField1
-    ObjectField2
-    ObjectField3
-    ObjectField4
-    ObjectField5  # eligible for harvest
-    ObjectFieldExpired  # spent, eligible for replanting
+- ObjectSeeds0  # freshly sown
+- ObjectSeeds1
+- ObjectSeeds2
+- ObjectSeeds3
+- ObjectSeeds4
+- ObjectSeeds5
+- ObjectField0 
+- ObjectField1
+- ObjectField2
+- ObjectField3
+- ObjectField4
+- ObjectField5  # eligible for harvest
+- ObjectFieldExpired  # spent, eligible for replanting
 
 To make wheat farming a bit more realistic, and to make it less obviously superior to pig farming, Advanced Farming changes the way fields are sown and harvested.
 
