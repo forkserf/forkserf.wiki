@@ -2,6 +2,7 @@ Assuming Freeserf core game uses the same rates as the original Settlers1/SerfCi
 
 NOTE - just did some testing comparing original settlers game to Freeserf:
 * the *original game is bugged*, pig farms only ever consume a single wheat resource.  They will store four wheat, and use one, but then never use any more.  Freeserf authentically replicates this bug, so it turns out that Pig farms have always been better than they seem, because they only ever consume one-to-eight wheat
+    EDIT - nicymike says that it does consume more than one wheat, but it may take a while.  In my limited testing, I never saw it use more than one in the original game, but I don't remember how long I waited.  It felt like a very long time, though
 * in Freeserf there is an animation bug where the pigs shown on the farm is not representative of the number of pigs in stock.  I have fixed this in my code and submitted a fix to Freeserf project to properly show pig count/animations
 
 Wheat farm pros:
