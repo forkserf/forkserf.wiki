@@ -2,7 +2,7 @@ With this option enabled, unique graphics will distinguish the four seasons Wint
 
 Enabling FourSeasons option has no effect on gameplay other than graphics, unless AdvancedFarming is also selected, which makes wheat farming follow the weather with realistic farming rules.  For more info see https://github.com/forkserf/forkserf/wiki/Advanced-Wheat-Farming
 
-The default starting season is always Summer, which has almost unchanged graphics from the default
+The default starting season for new games is always Summer, which has almost unchanged graphics from the default.  I may make this configurable at some point
 
 Each season is divided into 16 subseasons which trigger incremental minor progression of tree sprites.
 
