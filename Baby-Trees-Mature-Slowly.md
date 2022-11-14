@@ -1,0 +1,3 @@
+In the original game, it is usually much easier to place rangers/foresters to plant trees near your lumberjacks, rather than moving your lumberjacks to where trees are.  I don't like this, it feels too easy.  The original game has a random small chance of a baby tree maturing at any given time, if this setting is enabled it halves that random chance, so on average trees take twice as long to mature.
+
+Note that this setting also affects trees that spawn on their own if setting TreesReproduce is enabled (see https://github.com/forkserf/forkserf/wiki/Trees-Reproduce)
