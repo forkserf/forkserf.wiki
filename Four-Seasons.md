@@ -20,6 +20,9 @@ The time that it takes to progress between seasons and subseasons is currently h
 - grass terrain becomes yellow-speckled
 - snow coverage on mountains increases to default level
 - deciduous trees' leaves change colors, becoming more colorful at first and then dull
+![forkserf_fall1](https://user-images.githubusercontent.com/45954803/201556131-9fc82e84-e236-4947-b9bd-1ff432bee053.png)
+![forkserf_fall2](https://user-images.githubusercontent.com/45954803/201556175-a3cdf98c-71a3-41f1-8ff5-95b473694568.png)
+
 
 ### Winter
 - various terrain becomes more dull-gray colored and blue-ish
