@@ -1,6 +1,6 @@
 # Advanced Wheat Farming
 
-NOTE - this requires that 'FourSeasons' be enabled.  It is probably possible for it to work without FourSeasons, but it would be confusing if you cannot tell what season it is in terms of wheat farming, plus I haven't bothered testing without it.
+NOTE - this requires that 'FourSeasons' be enabled, providing unique Winter/Spring/Summer/Fall graphics.  It is probably possible for it to work without FourSeasons, but it would be confusing if you cannot tell what season it is in terms of wheat farming, plus I haven't bothered testing without it.
 
 
 For background, here is the way the original game wheat farming works:
