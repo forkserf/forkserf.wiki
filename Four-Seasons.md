@@ -1,4 +1,4 @@
-With this option enabled, unique graphics will distinguish the four seasons Winter, Spring, Summer, Fall.  The graphical changes are a combination of land and tree graphics.  Currently buildings and other terrain objects do not change, though I am experimenting with adding snow in winter.
+With this option enabled, unique graphics will distinguish the four seasons Winter, Spring, Summer, Fall.  The graphical changes are a combination of land and tree graphics.  Currently buildings and other terrain objects do not change, though I am experimenting with adding snowfall in winter.
 
 Enabling FourSeasons option has no effect on gameplay other than graphics, unless AdvancedFarming is also selected, which makes wheat farming follow the weather with realistic farming rules.  For more info see https://github.com/forkserf/forkserf/wiki/Advanced-Wheat-Farming
 
