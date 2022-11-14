@@ -4,6 +4,7 @@ NOTE - this requires that the game option 'FourSeasons' be enabled, providing un
 
 NOTE - with AdvancedFarming on pig farming is actually nerfed slightly because the wheat farming changes significantly reduce wheat farm output, and because I discovered that the default behavior of pig farms is to require little to no wheat!  they either only ever use one unit of wheat when first created, or supposedly use more very very slowly in the original game code (and Freeserf, I guess).  This is implemented by reducing the chance for new pigs to spawn when AdvancedFarming is enabled.  A limited test shows that a pig farm outputs about 2/3 as much food as a wheat farm with AdvancedFarming on
 
+NOTE - the current season is not stored in savegames, so unfortunately it may cause some disruption in you farming if you save/load as it will revert to start of Summer. I think I can make this persistent based on tick without requiring it to be saved in savegame files. I am trying to avoid making any changes to the savegame format at this time to maintain compatibility with all versions of Freeserf/Forkserf
 
 ### For background, here is the way the original game wheat farming works:
 
