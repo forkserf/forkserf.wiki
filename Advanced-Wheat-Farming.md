@@ -2,6 +2,8 @@
 
 NOTE - this requires that the game option 'FourSeasons' be enabled, providing unique Winter/Spring/Summer/Fall graphics.  It is probably possible to make it to work without FourSeasons, but it would be confusing if you cannot tell what season it is in terms of wheat farming, plus I haven't bothered testing without it.
 
+NOTE - with AdvancedFarming on pig farming is actually nerfed slightly because the wheat farming changes significantly reduce wheat farm output, and because I discovered that the default behavior of pig farms is to require little to no wheat!  they either only ever use one unit of wheat when first created, or supposedly use more very very slowly in the original game code (and Freeserf, I guess).  This is implemented by reducing the chance for new pigs to spawn when AdvancedFarming is enabled
+
 
 ### For background, here is the way the original game wheat farming works:
 
