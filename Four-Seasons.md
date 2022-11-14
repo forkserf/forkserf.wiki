@@ -1,0 +1,29 @@
+With this option enabled, unique graphics will distinguish the four seasons Winter, Spring, Summer, Fall.  The graphical changes are a combination of land and tree graphics.  Currently buildings and other terrain objects do not change, though I am experimenting with adding snow in winter.
+
+Enabling FourSeasons option has no effect on gameplay other than graphics, unless AdvancedFarming is also selected, which makes wheat farming follow the weather with realistic farming rules.  For more info see https://github.com/forkserf/forkserf/wiki/Advanced-Wheat-Farming
+
+The default starting season is always Summer, which has almost unchanged graphics from the default
+
+Each season is divided into 16 subseasons which trigger incremental minor progression of tree sprites
+
+h2 Seasonal graphics effects
+
+h3 Summer
+- unchanged from normal game graphics except that snow coverage on mountains is slightly reduced
+
+h3 Fall
+- grass terrain becomes yellow-speckled
+- snow coverage on mountains increases to default level
+- deciduous trees' leaves change colors, becoming colorful and then dull and eventually falling off
+
+h3 Winter
+- grass terrain becomes more dull-gray colored and blue-ish
+- snow coverage on mountains increases beyond the default level
+
+h3 Spring
+- grass terrain returns to normal color like summer
+- snow coverage on mountains decreases to default level
+- deciduous trees begin to flower and sprout new growth, becoming fuller and eventually reaching normal summer state
+
+
+
