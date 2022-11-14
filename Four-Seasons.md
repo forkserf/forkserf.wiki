@@ -17,7 +17,7 @@ h3 Fall
 - deciduous trees' leaves change colors, becoming colorful and then dull and eventually falling off
 
 h3 Winter
-- grass terrain becomes more dull-gray colored and blue-ish
+- various terrain becomes more dull-gray colored and blue-ish
 - snow coverage on mountains increases beyond the default level
 
 h3 Spring
