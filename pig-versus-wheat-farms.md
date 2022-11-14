@@ -13,11 +13,13 @@ Wheat farm pros:
 Wheat farm cons:
 * requires a lot of space for fields
 * requires two extra buildings to produce food for miners (Miller + Baker)
+* additional wheat farmers require tool (Scythe)
 
 Pig farm pros:
 * the pigs are adorable
 * no extra space required outside the farm
 * requires only one extra building to produce food for miners (Butcher)
+* pig farmer requires no tool
 
 Pig farm cons:
 * pigs require wheat input (except for the big preventing them from ever consuming more than one)
