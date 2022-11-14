@@ -1,3 +1,3 @@
 With this setting enabled, there is a small chance of any tree in the game world spawning a baby tree of the same type nearby.  This allows forests to grow over time.  I spent some time tweaking the spawn rate so it is not excessive, thought it is not adjustable at this time without modifying the source code and rebuilding.
 
-The rate at which these baby trees mature into normal trees is the same rate that planted trees (by Forester/Ranger) take.  There is another game option, BabyTreesMatureSlowly, which if set affects these spawned trees also.
+The rate at which these baby trees mature into normal trees is the same rate that planted trees (by Forester/Ranger) take.  There is another game option, BabyTreesMatureSlowly, which if set affects these spawned trees also (see https://github.com/forkserf/forkserf/wiki/Baby-Trees-Mature-Slowly)
