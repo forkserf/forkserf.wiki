@@ -17,11 +17,12 @@ The time that it takes to progress between seasons and subseasons is currently h
 ### Fall
 - grass terrain becomes yellow-speckled
 - snow coverage on mountains increases to default level
-- deciduous trees' leaves change colors, becoming colorful and then dull and eventually falling off
+- deciduous trees' leaves change colors, becoming more colorful at first and then dull
 
 ### Winter
 - various terrain becomes more dull-gray colored and blue-ish
 - snow coverage on mountains increases beyond the default level
+- decidous trees begin to lose their leaves, eventually all become bare
 
 ### Spring
 - grass terrain returns to normal color like summer
