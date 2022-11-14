@@ -3,6 +3,8 @@ With this option enabled, unique graphics will distinguish the four seasons Wint
 
 **Enabling FourSeasons option has no effect on gameplay other than graphics, unless AdvancedFarming is also selected**, which makes wheat farming follow the weather with realistic farming rules.  For more info see https://github.com/forkserf/forkserf/wiki/Advanced-Wheat-Farming
 
+NOTE - the current season is not stored in savegames, so unfortunately it may cause some disruption in you farming if you save/load as it will revert to start of Summer.  I think I can make this persistent based on tick without requiring it to be saved in savegame files.  I am trying to avoid making any changes to the savegame format at this time to maintain compatibility with all versions of Freeserf/Forkserf
+
 The default starting season for new games is always Summer, which has almost unchanged graphics from the default.  I may make this configurable at some point
 
 Each season is divided into 16 subseasons which trigger incremental minor progression of tree sprites.
