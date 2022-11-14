@@ -1,0 +1,3 @@
+you can create your own sprites, audio, etc, if you wish and use them instead of the original game files.  However, this is not trivial and I don't feel like explaining how right now.  I am creating this as a stub in case I feel like expanding on it later.
+
+The gist of it is, check the Forksef source code for use of Custom data type to see custom data in use, and download FSStudio from wdigger and compile it with QTCreator, run it with DOS and/or Amiga file, and you can see how it works.  It lets you dump the game data files as individual files, and you can change attributes of them and such.  
