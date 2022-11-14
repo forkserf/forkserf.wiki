@@ -4,7 +4,9 @@ Enabling FourSeasons option has no effect on gameplay other than graphics, unles
 
 The default starting season is always Summer, which has almost unchanged graphics from the default
 
-Each season is divided into 16 subseasons which trigger incremental minor progression of tree sprites
+Each season is divided into 16 subseasons which trigger incremental minor progression of tree sprites.
+
+The time that it takes to progress between seasons and subseasons is currently hardcoded, but you can use hotkeys to force progression to the next season or subseason if you desire
 
 h2 Seasonal graphics effects
 
