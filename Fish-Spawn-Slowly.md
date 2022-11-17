@@ -1,0 +1,1 @@
+with this option set the rate of spawning new fish is greatly reduced from the default value (which seems like too many fish, it is difficult to overfish unless you spam fishermen like crazy)
