@@ -1,0 +1,5 @@
+at the start of a new game, before you place your castle, there is a button that shows a geologist with a beaker.  If you click on a map pos and then click this button, you will see a report of minerals in the area.  Even if you click on grass, water, desert, etc.  it will show minerals found which is confusing.  It turns out that the estimate includes a very wide area, fifty tiles wide!  The "weight" of the resource is counted less the further from the center of the analysis, however it doesn't seem very severe or else the below screenshow would show very low values while they look pretty much unweighted at a glance to me.  I like the way this is done, it gives a good idea of where to build your castle to find minerals nearby, but isn't so accurate that you can always build right next to a gold deposit.  
+
+I still don't use the ground analysis, though.
+
+![forksef_geo_ground_analysis_range_w_overlay](https://user-images.githubusercontent.com/45954803/203504924-4cc9cf21-5894-4b45-86dd-c7823f7f2b7a.png)
