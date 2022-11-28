@@ -11,7 +11,6 @@
 * [the original AI development thread](https://github.com/freeserf/freeserf/issues/431)
 ##  new features (mostly as optional checkboxes)
 * [[auto-saving]]
-* [[enhanced Pig Farms]]
 * [[serfs can be transported in Boats!]]
 * [[empty building sites don't burn]]
 ##  internal game mechanics changes to fix gridlock issues that existed even in the original game
