@@ -85,13 +85,13 @@ no birds in a loud environment
 
 ### promotion speeds in different military building types
 
-*Upgrading in castle and stock is the same
-*Upgrading in garrison is 1/2 of stock or castle
-*Upgrading in watch tower is 1/2 of garrison
-*Upgrading in guard room is 1/4 of watch tower
-*Upgrading is independent of number of knights
-*Upgrading is independent of gold (number, position)
-*Every knight calculates it's chance of upgrading by building type only
+* Upgrading in castle and stock is the same
+* Upgrading in garrison is 1/2 of stock or castle
+* Upgrading in watch tower is 1/2 of garrison
+* Upgrading in guard room is 1/4 of watch tower
+* Upgrading is independent of number of knights
+* Upgrading is independent of gold (number, position)
+* Every knight calculates it's chance of upgrading by building type only
 
 Q "And the chance for each knight is the same? So a knight of level 1 is upgrading with same chance as a knight of higher level?"
 A "No, rate is 1/2 to previous level so it is slower for higher levels"
