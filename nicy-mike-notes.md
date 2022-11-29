@@ -47,9 +47,9 @@ else
 Even worse: If your motivation is above 100% it only counts if you don't fight on your own territory. So you your knights are weaker on defending your huts than attacking enemy huts.
 
 ### environmental sound triggers, limitation, prioritization
-Four channels which collect all sounds for one tick including a priority. So sound with lower prio (which is just the id number of the sound inside the spae-file) will be suppresed by sound with higher prio
+"Four channels which collect all sounds for one tick including a priority. So sound with lower prio (which is just the id number of the sound inside the spae-file) will be suppresed by sound with higher prio
 eg. two blacksmiths will suppress most of the other sounds
-no birds in a loud environment
+no birds in a loud environment"
 
     public static void prepareSound(HumanControlValues humanControl, int tempA) {
 
@@ -99,7 +99,7 @@ A "No, rate is 1/2 to previous level so it is slower for higher levels"
 
 ### poor checking of enemy building closeness when determining readiness flag state
 
-Btw. new information about the internals of Settlers 1: I created a debug overlay to show all of the positions wich the military buildings do check for enemy territory to define their flag state (from white to thick cross). As you can see in the following screenshot only certain positions are beeing checked which can lead to a white flag even near an enemy building."
+"Btw. new information about the internals of Settlers 1: I created a debug overlay to show all of the positions wich the military buildings do check for enemy territory to define their flag state (from white to thick cross). As you can see in the following screenshot only certain positions are beeing checked which can lead to a white flag even near an enemy building."
 ![image](https://user-images.githubusercontent.com/45954803/204427215-26ffa59c-2aaa-4a4c-bc28-7e5315c87f2f.png)
 ![image](https://user-images.githubusercontent.com/45954803/204427201-6db16d67-d1d8-4a6e-926c-4b3fc065399e.png)
 
