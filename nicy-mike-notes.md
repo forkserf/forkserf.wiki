@@ -94,6 +94,7 @@ no birds in a loud environment
 * Every knight calculates it's chance of upgrading by building type only
 
 Q "And the chance for each knight is the same? So a knight of level 1 is upgrading with same chance as a knight of higher level?"
+
 A "No, rate is 1/2 to previous level so it is slower for higher levels"
 
 ### poor checking of enemy building closeness when determining readiness flag state
