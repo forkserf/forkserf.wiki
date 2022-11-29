@@ -12,6 +12,7 @@ There is no such limit for settlers that want to go out"
 Because of this the game distributes the resource to the area around it (if there is enough space for the amount) if you build something. You can destroy resources if you build too many buildings and flags on mountains. 
 Freeserf did change this part so you will not have the problem there. But you will loose savegame compatibility"
 * 
+### original game AI logic
 The original AI is like:
 Almost every tick: Get a random position on map and calculate priorities for this position (eg. if it is own land or the number of trees around for woodcutter)
 Tick A: Calculate all stuff the computer currently has (goods, settlers, buildings, goods that buildings need, military)
@@ -24,6 +25,7 @@ Some actions do run more often so it is not always this order
 But one action per tick (frame)
 *  an error that also exists in the original game where knights may disappear after an battle on open ground
 
+### knight motivation
 * Motivation for knight on own territory is always 100% regardless of attack or defend.
 
 Values for motivation
@@ -43,7 +45,7 @@ else
 = defender wins 
 Even worse: If your motivation is above 100% it only counts if you don't fight on your own territory. So you your knights are weaker on defending your huts than attacking enemy huts.
 
-* environmental sound triggers, limitation, prioritization
+### environmental sound triggers, limitation, prioritization
 Four channels which collect all sounds for one tick including a priority. So sound with lower prio (which is just the id number of the sound inside the spae-file) will be suppresed by sound with higher prio
 eg. two blacksmiths will suppress most of the other sounds
 no birds in a loud environment
