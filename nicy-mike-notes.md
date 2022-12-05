@@ -104,3 +104,6 @@ A "No, rate is 1/2 to previous level so it is slower for higher levels"
 ![image](https://user-images.githubusercontent.com/45954803/204427201-6db16d67-d1d8-4a6e-926c-4b3fc065399e.png)
 
 "It is the same in the original game. I think this was made on purpose to increase performance by not checking too many positions."
+
+### regarding full-updates vs "skip ticks" for game speed control
+"One problem with not doing full updates is send_generic_delay or send_knight_delay from player. Both values are not increased with higher game speed and so requesting is slower on higher speed. I think I found more problems like this so I decided to do full updates which in general is more reliable."
