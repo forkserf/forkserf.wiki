@@ -1,4 +1,4 @@
-### Fog of Work functional and tested
+### Fog of Work
 ![forkserf_fog_of_war](https://user-images.githubusercontent.com/45954803/208324471-27870a68-0bd4-4c5b-a0a1-799b795622eb.png)
 
 - Fog of War includes both Revealed and Visible tracking.
