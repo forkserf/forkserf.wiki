@@ -23,6 +23,7 @@
 - Press 'f' to toggle FogOfWar, or select it in the advanced Game Options screen (on page2 in v0.4.3)
 - When a game is loaded, FogOfWar may not be on by default but it can be turned on and work normally, it will not Reveal the entire map.  Rather, it will perform a single initialization where it will determine Visible/Revealed state for all players across the entire map, based on their military buildings
 - When a new game is started and FogOfWar is not already enabled it can be enabled any time just like described above for game-load
+### Auto-Place Castle
 - **When a new game is started and FogOfWar IS already enabled, the game will automatically place the castle for any Human players just like it does for AI players**.  It will find a place with a reasonable amount of nearby resources & mountains, slowly lowering its standards if a great place is not found, and will eventually throw an exception if no acceptable place could be found at all.  Note that this auto-placement does not consider hidden resources such as minerals in mountains or fish, but it does consider mountains and lakes as desirable.  In the future, it will be possible to disable this auto-placement if desired and let the Human player blindly choose one of the eligible castle positions on the blacked-out map
 
 ### Minimap & Map Preview
