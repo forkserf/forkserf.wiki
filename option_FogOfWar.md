@@ -8,6 +8,7 @@
 - Each military building creates a certain radius of visibility: guard huts the least, towers more, garrisons more, castles most.
 - Each military building creates an additional fixed radius of revealed tiles outside its visibility range, even if those tiles never actually became fully visible
 - No game objects can be seen in areas that are Revealed but not Visible.  This includes trees, stones, junk objects, paths, buildings, borders, serfs.  The only exception is enemy Castles, which are always shown once Revealed for the first time.
+- **When a new game is started with FogOfWar already enabled, the game will automatically place the castle for any Human players**
 
 ### Limitations & Cheat-prevention
 - the AI does not experience FogOfWar at all, it can see everything as usual.  **However**, the current AI does not take any actions based on other player's faraway activities anyway.  It only considers enemies within a short distance of its own borders and so effectively has always been affected by FogOfWar.  This makes it a bit more fair, actually.
