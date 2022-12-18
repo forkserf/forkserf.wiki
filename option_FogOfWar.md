@@ -4,7 +4,7 @@
 ### Overview
 - Fog of War includes both Revealed and Visible tracking.
 - Any map tiles that become visible are permanently revealed, allowing the player to see the terrain there but nothing else.
-- The FogOfWar visibility is based on the player's military buildings.
+- The FogOfWar visibility is based on the player's military buildings, NOT their borders or serfs
 - Each military building creates a certain radius of visibility: guard huts the least, towers more, garrisons more, castles most.
 - Each military building creates an additional fixed radius of revealed tiles outside its visibility range, even if those tiles never actually became fully visible
 - No game objects can be seen in areas that are Revealed but not Visible.  This includes trees, stones, junk objects, paths, buildings, borders, serfs.  The only exception is enemy Castles, which are always shown once Revealed for the first time.
@@ -14,7 +14,6 @@
 - The primary reason for not drawing _terrain_ objects is so that trees and stones do not suddently disappear from view and give away enemy positions in Revealed territory.
 - Enemy buildings cannot be selected for attack if they are not currently Visible.  They likely will be visible if they are within attack range anyway, this is mostly to prevent cheating by "finding" enemy buildings by clicking on them
 - Enemy Diggers levelling terrain for large buildings will unfortunately be visible in Revealed areas.  Preventing this is difficult without maintaining a separate map state and tile cache
-- _Ideally_ FogOfWar would save the last known state of the map for Revealed tiles and show that, including the state of the objects on the map at that time, and update the state when next visible.  This is more difficult to code because it requires maintaining a "known map" for each player and drawing Revealed-but-not-Visible tiles based on that state.  I may add this in the future
 
 ### Internal Mechanics
 - The internal representation of visibile and revealed states is stored in a bitfield in the upper bits of the 'owner' integer, which is 32bit but normally only has up to five values: -1 (unowned), and 0-3 for Player0-3
@@ -30,3 +29,9 @@
 - FogOfWar is shown on the minimap exactly as on the main game
 - If FogOfWar is enabled while the Game Init dialog box is open, the minimap preview will be hidden but it will still correctly reflect the current map settings.  If you want to see the map, wait to turn on FogOfWar until the game is started
 
+### Future Plans
+- _Ideally_ FogOfWar would save the last known state of the map for Revealed tiles and show that, including the state of the objects on the map at that time, and update the state when next visible.  This is more difficult to code because it requires maintaining a "known map" for each player and drawing Revealed-but-not-Visible tiles based on that state.  This would also mean preventing Digger-changing-terrain-height from being visible in Revealed areas
+- FogOfWar will be made persistent to save/load, I am okay with breaking compatibility with older/other versions
+- It might be possible to make FogOfWar blocked by terrain height, objects, but it might not actually look or play better.  Probably not worth it
+- It would be neat if serfs could also generate their own visibility, but it would likely be a large performance hit even if only serfs near the players own borders were tracked.  
+- Being able to send out a serf or knight or boat to explore outside the players own borders is a vague future plan.  I understand Settlers2 has something like this, I will have to go play it and see how they implement it
