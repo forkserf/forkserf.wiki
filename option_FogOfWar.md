@@ -2,8 +2,7 @@
 ![forkserf_fog_of_war](https://user-images.githubusercontent.com/45954803/208324471-27870a68-0bd4-4c5b-a0a1-799b795622eb.png)
 
 - Fog of War includes both Revealed and Visible tracking.
-- As is typical, any map tiles that become visible are permanently revealed, allowing the player to see the terrain there but nothing else.
-- Any map tiles that are currently visible the player can fully see.
+- Any map tiles that become visible are permanently revealed, allowing the player to see the terrain there but nothing else.
 - The FogOfWar visibility is based on the player's military buildings.
 - Each military building creates a certain radius of visibility: guard huts the least, towers more, garrisons more, castles most.
 - Each military building creates an additional fixed radius of revealed tiles outside its visibility range, even if those tiles never actually became fully visible
