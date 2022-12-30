@@ -38,7 +38,8 @@ The time that it takes to progress between seasons and subseasons is currently h
 - snow coverage on mountains decreases to default level
 - flowers appear on Grass tiles, and then fade by mid spring.  These have no game effect and are not blocking
 - deciduous trees begin to flower and sprout new growth, becoming fuller and eventually reaching normal summer state
-![forkserf_spring_flowers_trees](https://user-images.githubusercontent.com/45954803/210103590-ed1c8324-eaa5-429d-aac9-7246fe521620.png)
+![forkserf_spring_flowers](https://user-images.githubusercontent.com/45954803/210103810-20aa04ab-1d36-4c0d-8d7b-72fbbc50c9cd.png)
+
 
 
 
