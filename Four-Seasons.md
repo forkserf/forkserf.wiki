@@ -28,6 +28,7 @@ The time that it takes to progress between seasons and subseasons is currently h
 
 ### Winter
 - various terrain becomes more dull-gray colored and blue-ish
+- nearly all map objects become more dull-gray colored
 - snow coverage on mountains increases beyond the default level
 - decidous trees begin to lose their leaves, eventually all become bare
 ![forkserf_winter1](https://user-images.githubusercontent.com/45954803/201556247-73014a89-2026-452c-a0e6-af76140f8f8d.png)
