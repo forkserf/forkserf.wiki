@@ -36,9 +36,10 @@ The time that it takes to progress between seasons and subseasons is currently h
 ### Spring
 - grass terrain returns to normal color like summer
 - snow coverage on mountains decreases to default level
+- flowers appear on Grass tiles, and then fade by mid spring.  These have no game effect and are not blocking
 - deciduous trees begin to flower and sprout new growth, becoming fuller and eventually reaching normal summer state
-![forkserf_spring1](https://user-images.githubusercontent.com/45954803/201556278-8a1c59a9-9bfc-42c5-beb1-26fb1c6ef9f8.png)
-![forkserf_spring2](https://user-images.githubusercontent.com/45954803/201556324-f7334c83-28b0-4b88-8caf-5c0665c82edb.png)
+![forkserf_spring_flowers_trees](https://user-images.githubusercontent.com/45954803/210103590-ed1c8324-eaa5-429d-aac9-7246fe521620.png)
+
 
 
 
