@@ -1,4 +1,4 @@
-with this enabled, any specific forester will always plant the same tree type.  However, different foresters may plant different types.  The type planted is based on the serf's index # and so is preserved in load/save games
+with this enabled, any specific forester will always plant the same tree type.  However, different foresters may plant different types.  The type planted is based on the serf's index # and so is preserved in load/save games.  This has no effect on gameplay at this time, it is for cosmetic effect
 
 - 50% chance of a pine tree, which has no visible variance
 - 50% chance of a deciduous tree, equal chance of each subtype
