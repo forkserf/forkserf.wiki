@@ -1,6 +1,6 @@
 Because of the ability to create large impassible waters, it becomes possible to have essentially unreachable enemy buildings that are within attack range, which results in knights being stuck in free walking attacking state forever.
 
-This is an attempt to prevent that, the game will now verify that a path can be found in a reasonable number of steps in order for a given military building to be eligible to send knights to the attack.  Also, the "convolution ratio" will be checked, if the route found is more than 3x as long as a perfectly straight route would be, the route will be rejected.  The more convoluted the route the less likely the knights will be able to nagivate it.
+This is an attempt to prevent that, the game will now verify that a path can be found in a reasonable number of steps in order for a given military building to be eligible to send knights to the attack.  Also, the "convolution ratio" will be checked, if the route found is more than 3x as long as a perfectly straight route would be, the route will be rejected.  The more convoluted the route the less likely the knights will be able to navigate it.  It might be good to instead have a warning popup saying "knights are unlikely to reach destination and may never return, are you sure you want to attack?"... but not sure
 
 Note that the knights attacking may not take the solution route as they use free walking logic which is more random and so they could still become stuck, however it is simply a sanity check which I think will catch most cases
 
