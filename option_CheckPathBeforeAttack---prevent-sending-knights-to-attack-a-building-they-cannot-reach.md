@@ -10,6 +10,6 @@ Note that the knights attacking may not take the solution route as they use the 
 ![forkserf_check_freewalking_path_before_attacking](https://user-images.githubusercontent.com/45954803/210182788-1894123b-733e-4ae4-8320-7ed72e519f37.png)
 
 ### example of an attack target that would normally be possible, but is rejected for being far too convoluted.
-If the knights are actually sent, a few will eventually arrive, but they go backwards, opposite ways, some maybe got lost?  It isn't a good attack
+If the knights are actually sent, a few will eventually arrive, but they go backwards, opposite ways, some maybe got lost?  It is messy and seems like a bug.  Note that this how the original game does it, but in the original game water regions are much smaller so the chance of this happening is small.
 ![forkserf_check_freewalking_path_before_attacking_REJECTED](https://user-images.githubusercontent.com/45954803/210187128-860fabc2-bfb4-4da3-87d8-14999302f611.png)
 
