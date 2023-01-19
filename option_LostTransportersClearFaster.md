@@ -1,0 +1,3 @@
+Because the loss of territory (or worse, the castle) can result in many Lost serfs wandering around, clogging up your realm, I have implemented a new optional feature option_LostTransportersClearFaster.  With this enabled a Generic/Transporter serf will enter ANY NEARBY FRIENDLY BUILDING instead of having to go back to the nearest Inventory building.  These serfs are effectively deleted once they enter the building.  I could handle transporting them to the Inventory, but they are practically infinite so there is no real reason to bother.  
+
+Serfs with jobs/tools still have to return to the Inventory.
