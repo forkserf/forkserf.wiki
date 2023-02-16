@@ -1,6 +1,6 @@
 In the original game a mine's output is shown as a percentage, starting at zero, increasing as the mine operates to around 100% if the mine is placed on an ample resource, and then it will eventually begin to decline to zero.  Once it reaches near-zero the game will trigger a "this mine hauls no more resources" popup notification.  
 
-The game internally stores the last 16 results (success or failure to find a resource) and shows the percentage of successes as the efficiency, which explains why it starts at zero, then goes up a by "1/16th of 100%" (~6%) instead of going straight to 100% if a resource find on first try.  
+The game internally stores the last 16 results (success or failure to find a resource) and shows the percentage of successes as the efficiency, which explains why it starts at zero, then goes up by "1/16th of 100%" (~6%) instead of going straight to 100% if a resource find on first try.  
 
 This is all a bit confusing, so instead I have changed the popup to draw the actual results as a series of success (green) /  failure (red) bars for the last 16 attempts, and the player should demolish the mine once it is mostly or entirely red.
 
