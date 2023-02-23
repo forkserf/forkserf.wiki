@@ -107,3 +107,7 @@ A "No, rate is 1/2 to previous level so it is slower for higher levels"
 
 ### regarding full-updates vs "skip ticks" for game speed control
 "One problem with not doing full updates is send_generic_delay or send_knight_delay from player. Both values are not increased with higher game speed and so requesting is slower on higher speed. I think I found more problems like this so I decided to do full updates which in general is more reliable."
+
+### map size limits (integers)
+"I added map size 11 as a preview into Serflings. You may enable preview mode by adding the parameter --enable-preview.
+However be warned, the game will not run properly with map sizes bigger than eight. This is mainly because of calculations which rely on fixed byte sizes, which I need to increase on bigger map sizes to allow more settlers and buildings."
