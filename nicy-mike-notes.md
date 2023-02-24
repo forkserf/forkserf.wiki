@@ -111,3 +111,29 @@ A "No, rate is 1/2 to previous level so it is slower for higher levels"
 ### map size limits (integers)
 "I added map size 11 as a preview into Serflings. You may enable preview mode by adding the parameter --enable-preview.
 However be warned, the game will not run properly with map sizes bigger than eight. This is mainly because of calculations which rely on fixed byte sizes, which I need to increase on bigger map sizes to allow more settlers and buildings."
+
+Save and load is currently not stable because the the savegame format has fixed byte lengths for all fields which must be raised on maps bigger than 8.
+One example: Max number of settlers
+nicymike
+ — 
+Today at 3:22 AM
+The max number of settlers for the original game with a map size of 8 is 64 043 (hex: 0xFA2B). For maps bigger than 8 I increased the number to 512 349 (hex: 0x7D15D). While the first number fits into two bytes (0xFFFF) the second number will not. 
+Some calculations assume that a number fits into its byte range and will cut it otherwise. This can lead for example to wrong buildings beeing destroyed.
+In the beginning the game should work ok (maybe 😉 ) but later if the number of settlers or buildings is bigger than two bytes I would expect weird things to happen. 
+nicymike
+ — 
+Today at 3:32 AM
+Btw. dimensions for map sizes are as follows:
+```
+ 1 -   32 x   32
+ 2 -   64 x   32
+ 3 -   64 x   64
+ 4 -  128 x   64
+ 5 -  128 x  128
+ 6 -  256 x  128
+ 7 -  256 x  256
+ 8 -  512 x  256
+ 9 -  512 x  512 (not in original game)
+10 - 1024 x  512 (not in original game)
+11 - 1024 x 1024 (not in original game)
+```
